@@ -316,40 +316,4 @@ def checkout():
         flash('Order completed successfully! Thank you for your purchase.')
         return redirect(url_for('order_confirmation', order_id=order.id))
     
-    total = get_cart_total()
-    return render_template('checkout.html', cart_items=cart_items, total=total)
-
-@app.route('/order_confirmation/<int:order_id>')
-def order_confirmation(order_id):
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-    
-    order = Order.query.get_or_404(order_id)
-    
-    # Ensure the order belongs to the current user
-    if order.user_id != session['user_id']:
-        flash('You cannot view this order.')
-        return redirect(url_for('home'))
-    
-    return render_template('order_confirmation.html', order=order)
-
-@app.route('/orders')
-def orders():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-    
-    user_orders = Order.query.filter_by(user_id=session['user_id']).order_by(Order.date_ordered.desc()).all()
-    return render_template('orders.html', orders=user_orders)
-
-@app.route('/product/<int:product_id>')
-def product_detail(product_id):
-    product = Product.query.get_or_404(product_id)
-    return render_template('product_detail.html', product=product)
-
-@app.route('/carbon-efficiency')
-def carbon_efficiency():
-    """Route to display information about carbon efficiency features"""
-    return render_template('carbon_efficiency.html')
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+   
