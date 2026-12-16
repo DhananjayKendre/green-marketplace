@@ -350,6 +350,3 @@ def product_detail(product_id):
 def carbon_efficiency():
     """Route to display information about carbon efficiency features"""
     return render_template('carbon_efficiency.html')
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
